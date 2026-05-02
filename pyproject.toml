@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "api-hunter"
+version = "0.1.0"
+description = "OWASP API Top 10 Security Scanner — automated black-box API penetration testing tool."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Yusuf Furkan Demirci", email = "demrcfurkan0@github.com"},
+]
+keywords = ["owasp", "api", "security", "scanner", "pentest"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+
+dependencies = [
+    "requests>=2.31.0",
+    "rich>=13.0.0",
+    "PyJWT>=2.8.0",
+]
+
+[project.optional-dependencies]
+target = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "pydantic>=2.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[project.scripts]
+api-hunter = "api_hunter.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/demrcfurkan0/api-hunter"
+Repository = "https://github.com/demrcfurkan0/api-hunter"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
